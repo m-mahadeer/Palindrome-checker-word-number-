@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palindrome Checker</title>
+    <link rel="stylesheet" href="style.css" type="text/css">
+</head>
+<body>
+    <div class="bx">
+    <div class="box">
+        <h2>Palindrome Checker</h2>
+        <input type="text" id="word">
+        <div>
+        <button type="submit" onclick="isPalindrome()">Check</button>
+         </div> 
+
+        <div id="result"> 
+
+
+        </div>
+    </div>
+    </div>
+    <script>
+      function isPalindrome(){
+       let word = document.getElementById('word').value.trim()
+       const result = document.getElementById('result')
+       if(!word){
+            result.innerHTML="Enter Senternce or Number"
+       }
+       else{
+       const clean = word.replace(/[^A-Za-z0-9]/g,'').toLowerCase()
+       const rev =clean.split('').reverse().join('')
+       if(rev===clean){
+        result.innerHTML="Palindrome"
+       }
+       else{
+         result.innerHTML="Not a Palindrome"
+       }
+      }
+    }
+    </script>
+</body>
+</html>
